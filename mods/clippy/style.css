@@ -1,0 +1,62 @@
+/* Clippy: Figur und Sprechblase. Die gelbe Sprechblase ist das Markenzeichen und bleibt in Hell und Dunkel gleich. */
+.clippy { position: fixed; right: 24px; bottom: 150px; z-index: 40; display: flex; align-items: flex-end; gap: 4px; pointer-events: none; font-family: var(--sans); }
+.clippy > * { pointer-events: auto; }
+.clippy[hidden], .clippy [hidden] { display: none !important; }
+
+.clippy-figure { flex: none; width: 56px; height: 88px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none;
+  filter: drop-shadow(0 4px 8px rgba(36, 34, 64, .22)); animation: clippy-in .45s cubic-bezier(.2, .8, .2, 1); transform-origin: 50% 90%; }
+.clippy-figure:active { cursor: grabbing; }
+.clippy-figure:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 8px; }
+.clippy-figure svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.clippy-wire { fill: none; stroke: #9A97AE; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+.clippy-eye { fill: #fff; stroke: #2B2937; stroke-width: 1.6; }
+.clippy-pupil { fill: #2B2937; transition: transform 90ms linear; }
+.clippy-brow { fill: none; stroke: #2B2937; stroke-width: 2.6; stroke-linecap: round; transition: transform .2s ease-out; }
+.clippy-eyes { transform-origin: 32px 31px; animation: clippy-blink 5.5s infinite; }
+:root[data-theme="dark"] .clippy-wire { stroke: #C3C0D6; }
+:root[data-theme="dark"] .clippy-brow { stroke: #E6E4F0; }
+
+.clippy.clippy-staunt .clippy-brow { transform: translateY(-4px); }
+.clippy.clippy-wackelt .clippy-figure { animation: clippy-wiggle .7s ease-out; }
+.clippy.clippy-arbeitet .clippy-figure { animation: clippy-bob 1.8s ease-in-out infinite; }
+.clippy.clippy-denkt .clippy-figure { animation: clippy-bob 1.1s ease-in-out infinite; }
+@keyframes clippy-in { from { opacity: 0; transform: translateY(40px) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes clippy-blink { 0%, 94%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.08); } }
+@keyframes clippy-wiggle { 0% { transform: rotate(0); } 20% { transform: rotate(-10deg); } 45% { transform: rotate(8deg); } 70% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
+@keyframes clippy-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes clippy-pop { from { opacity: 0; transform: scale(.94) translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes clippy-dots { 0% { opacity: .2; } 50% { opacity: 1; } 100% { opacity: .2; } }
+
+.clippy-bubble { max-width: 250px; margin-bottom: 44px; padding: 10px 12px 8px; border: 1px solid #E3D98A; border-radius: 14px 14px 4px 14px; background: #FFF9C9; color: #2B2937;
+  font-size: 13px; line-height: 1.4; box-shadow: 0 8px 24px rgba(20, 18, 40, .18); animation: clippy-pop .18s ease-out; transform-origin: 100% 100%; }
+.clippy-bubble.clippy-antwort { max-width: 340px; }
+.clippy-question { margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid #E3D98A; color: #6B6880; font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clippy-text { max-height: 240px; overflow-y: auto; overflow-wrap: anywhere; }
+.clippy-text.clippy-md > :first-child { margin-top: 0; }
+.clippy-text.clippy-md > :last-child { margin-bottom: 0; }
+.clippy-text.clippy-md p, .clippy-text.clippy-md ul, .clippy-text.clippy-md ol { margin: 0 0 6px; }
+.clippy-text.clippy-md ul, .clippy-text.clippy-md ol { padding-left: 18px; }
+.clippy-text.clippy-md pre { margin: 0 0 6px; padding: 6px 8px; border-radius: 6px; overflow-x: auto; white-space: pre; }
+.clippy-text.clippy-md pre, .clippy-text.clippy-md code { background: rgba(0, 0, 0, .07); color: inherit; font-family: var(--mono); font-size: 12px; }
+.clippy-text.clippy-md code { padding: 0 3px; border-radius: 4px; }
+.clippy-text.clippy-md pre code { padding: 0; background: none; }
+.clippy.clippy-denkt .clippy-text::after { content: " …"; animation: clippy-dots 1.2s steps(4, end) infinite; }
+
+.clippy-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.clippy-links { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.clippy-link { padding: 0; border: 0; background: none; color: #4642B8; font: inherit; font-size: 11.5px; cursor: pointer; }
+.clippy-link:hover { text-decoration: underline; }
+.clippy-close { flex: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: none; color: #6B6880; font: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+.clippy-close:hover { background: rgba(0, 0, 0, .08); color: #2B2937; }
+
+/* Knöpfe unter einer Antwort: schreiben einen Befehl oder Auftrag ins Eingabefeld */
+.clippy-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.clippy-do { height: 26px; padding: 0 10px; border: 1px solid #C9BE5E; border-radius: 13px; background: #FFFDE8; color: #2B2937; font: inherit; font-size: 11.5px; cursor: pointer; }
+.clippy-do:hover { background: #FFFFFF; border-color: #4642B8; color: #4642B8; }
+.clippy-option { display: flex; align-items: flex-start; gap: 6px; width: 100%; font-size: 12px; cursor: pointer; }
+.clippy-option input { margin: 2px 0 0; accent-color: #4642B8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .clippy-figure, .clippy-eyes, .clippy-bubble, .clippy.clippy-wackelt .clippy-figure, .clippy.clippy-arbeitet .clippy-figure,
+  .clippy.clippy-denkt .clippy-figure, .clippy.clippy-denkt .clippy-text::after { animation: none; }
+}
