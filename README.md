@@ -52,4 +52,4 @@ Im Zweifel nicht zusammenführen und die Autorin oder den Autor um Klärung bitt
 
 **Mods**
 - Aussehen: `tf-bern` (Erscheinungsbild der Technischen Fachschule Bern), `retro-terminal`, `neon`, `weltraum`, `sonnenuntergang`, `pastell`, `wald`, `kaffee`, `hoher-kontrast`
-- Funktionen: `robo-helfer`, `pomodoro`, `vokabeln`, `quiz`, `konfetti`, `notizblock`
+- Funktionen: `robo-helfer`, `pomodoro`, `vokabeln`, `quiz`, `konfetti`, `notizblock`, `clippy`

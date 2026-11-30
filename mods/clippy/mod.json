@@ -1,0 +1,9 @@
+{
+  "id": "clippy",
+  "name": "Clippy",
+  "version": "1.0.0",
+  "beschreibung": "Eine Büroklammer mit Augen, die im Chat sitzt, Tipps gibt und auf «/clippy <Frage>» selbst antwortet. Ton wie in den Memes. Der Knopf 📎 oben holt sie oder schickt sie weg.",
+  "autor": "ASK",
+  "style": "style.css",
+  "script": "mod.js"
+}
